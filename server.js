@@ -1,4 +1,3 @@
-// backend/server.js
 import express from "express";
 import cors from "cors";
 
@@ -41,6 +40,17 @@ app.get("/api/sensors", (req, res) => {
 // Оновлення списку (наприклад, для фронтенду кожні 5 хв)
 app.get("/api/refresh", (req, res) => {
   res.json(sensors);
+});
+
+// Видалення сенсора
+app.delete("/api/sensors/:id", (req, res) => {
+  const { id } = req.params;
+  const index = sensors.findIndex(s => s.id === id);
+  if (index === -1) return res.status(404).json({ message: "Sensor not found" });
+
+  sensors.splice(index, 1);
+  console.log(`Sensor ${id} deleted`);
+  res.json({ message: "Sensor deleted" });
 });
 
 app.listen(PORT, () => console.log(`✅ Server running on port ${PORT}`));
